@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from importlib.util import find_spec
 from urllib.parse import urlsplit
+from urllib.request import url2pathname
 
 from datacube.storage._rio import RasterDatasetDataSource
 from datacube.utils.uris import normalise_path
@@ -83,7 +84,7 @@ class NetcdfWriterDriver:
 
         write_dataset_to_netcdf(
             dataset,
-            urlsplit(file_uri).path,
+            url2pathname(urlsplit(file_uri).path),
             global_attributes=global_attributes,
             variable_params=variable_params,
             **kwargs,

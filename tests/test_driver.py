@@ -76,6 +76,23 @@ def test_writer_driver_mk_uri() -> None:
     assert file_uri == f"file://{file_path}"
 
 
+def test_writer_driver_uri_round_trip(tmp_path) -> None:
+    from pathlib import Path
+    from unittest.mock import patch
+
+    import xarray as xr
+
+    from datacube.drivers.netcdf.driver import NetcdfWriterDriver
+
+    writer_driver = NetcdfWriterDriver()
+    target = tmp_path / "scene one #1.nc"
+    with patch("datacube.drivers.netcdf._write.write_dataset_to_netcdf") as write:
+        writer_driver.write_dataset_to_storage(
+            xr.Dataset(), writer_driver.mk_uri(target)
+        )
+    assert Path(write.call_args.args[1]) == target
+
+
 def test_reader_cache_throws_on_missing_fallback() -> None:
     from datacube.drivers.readers import rdr_cache
 
