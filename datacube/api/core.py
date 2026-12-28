@@ -261,9 +261,11 @@ class Datacube:
 
         import pandas
 
-        return pandas.DataFrame.from_records(measurements).set_index(
-            ["product", "measurement"]
-        )
+        keys = ["product", "measurement"]
+        # With no rows, from_records() has no columns to set the index on
+        return pandas.DataFrame.from_records(
+            measurements, columns=None if measurements else keys
+        ).set_index(keys)
 
     def _list_measurements(self) -> list[dict[str, Any]]:
         measurements = []

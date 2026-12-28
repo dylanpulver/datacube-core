@@ -183,3 +183,14 @@ def test_output_geobox() -> None:
     gbox = output_geobox(like=legacy_gbox)
     assert gbox == odc_gbox
     assert isinstance(gbox.crs, ODCGeoCRS)
+
+
+def test_list_measurements_no_products() -> None:
+    index = MagicMock()
+    index.products.get_all.return_value = []
+    dc = Datacube(index=index)
+
+    assert dc.list_measurements(with_pandas=False) == []
+    df = dc.list_measurements()
+    assert df.empty
+    assert df.index.names == ["product", "measurement"]
